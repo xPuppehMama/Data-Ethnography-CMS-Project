@@ -1,0 +1,294 @@
+---
+title: 'Open Payments User Guide'
+author:
+  - Nicole Tresvalles
+  - My My Tran
+  - Shariqa Shaila
+  - Yu Xuan Chen
+date: "Last updated on `r Sys.Date()`"
+output: 
+  rmdformats::readthedown:
+    df_print: paged
+editor_options: 
+  chunk_output_type: inline
+bibliography: final-project.bib
+csl: ./resources/chicago-author-date.csl
+---
+
+# What is ‘General Payments’ From The Open Payments Dataset?
+
+## History and Purpose of Open Payments
+
+In an effort to make the US healthcare system more equitable, affordable and transparent, the [Affordable Care Act](https://www.hhs.gov/about/news/2022/03/18/fact-sheet-celebrating-affordable-care-act.html#:~:text=Since%20its%20enactment%20on%20March,LGBTQI%2B%20and%20communities%20of%20color) (ACA), also popularly known as Obamacare, was enacted into law by Congress on March 23, 2010, under then-President Barack Obama [@factACA]. As a subset of ACA, the [Physician Payments Sunshine Act](https://www.americanactionforum.org/research/physician-payment-sunshine-act-a-primer/#:~:text=Background,passed%20in%20March%20of%202010) (PPSA) was also enacted on that date, which mandated the creation of Open Payments as a government-run system that tracks relevant financial transactions [@AAF]. Its main purpose is to provide patients transparency into the relationships between their health care providers and manufacturers, such as medical technology companies [@AAF]. Starting from August 2013, all qualifying US healthcare providers and companies have been required to report their transactions to the federal agency, Centers for Medicare & Medicaid Services (CMS) for the Open Payments database.
+
+Republican Senator Charles Grassley of Iowa and Democratic Senator Herb Kohl of Wisconsin first proposed the bill for PPSA on September 6, 2007 [@doctorsDrugCo]. However, this bill was rejected by Congress due to uncertainty around proper data usage and impact on the healthcare and drug / medical devices industries. The bill proposal was revised according to suggestions from the Medicare Payment Advisory Commission (MedPAC). It was reintroduced by Senators Grassley and Kohl as a provision under Patient Protection and Affordable Care Act (PPACA) in 2009, and eventually passed as ACA in 2010. While operations were expected to begin in 2011, CMS was unsuccessful in implementing the program right away [@policymed2009]. On September 12 (2012), Senator Grassley even made a [statement](https://www.grassley.senate.gov/news/news-releases/grassley-delay-implementing-physician-payments-sunshine-act) at the Roundtable Discussion of the Senate Special Committee on Aging about the failure of CMS in issuing the regulations set forth by the passing of the bill [@Grassley2012].
+
+CMS finally started implementing the program in August 2013. Now, the Open Payments dataset is a national disclosure program aiming to promote transparency and accountability in the health care system. It is a public database that is maintained by CMS under US federal law and regulations. It publishes financial transactions that show the relationship between healthcare providers and manufacturers of drugs, medical devices and biological supplies in the healthcare system to make the process more transparent and accessible to the general population. Open Payments is sorted into 3 large datasets [@CMSOPData]:
+
+1. Research Payments ー concerned with transactions associated with a research study, 
+2. Ownership and Investment Interests ー concerned with transactions associated with stocks, bonds, partnership and ownership controls, and 
+3. General Payments ー a miscellaneous category concerned with transactions that do not fall within the aforementioned two categories.
+
+In the [scientific article](https://doi.org/10.1371/journal.pone.0252656), Physicians payment in the United States between 2014 and 2018: An analysis of the CMS Open Payments database, this study analyzed relationships between physicians and pharmaceutical manufacturers by (1) specialty type, (2) payment type, (3) geospatial trend, and (4) longitudinal trend between the years 2014-2018 [@CuomoEtAl2021]. It has been found that non-clinical factors such as finances could influence the practice of physicians and patient outcomes. Studies have shown that there are possible associations between industry (pharmaceutical, biotechnology, etc.) payments and increased prescribing. Therefore, one purpose of the dataset(s) is to increase financial transparency, which has become more important than ever for equal, ethical, and quality care. In another instance, this is further corroborated from the [study](https://doi.org/10.1001/jamainternmed.2018.1999) Association of pharmaceutical industry marketing of opioid products to physicians with subsequent opioid prescribing and Pharmaceutical industry payments and oncologists’ selection of targeted cancer therapies in Medicare beneficiaries. Using 2014 data from Open Payments, it was found that there was a positive association between payments and the prescription of drugs, in particular opioids and cancer therapies. This could be problematic as according to the Centers for Disease Control and Prevention, the rate of opioid overdose related deaths in the US has only increased in recent years [@HadlandEtAl2018].
+
+
+## Understanding the General Payments Dataset
+[General Payments](https://openpaymentsdata.cms.gov/summary)  has the highest number of recorded transactions (approximately 75.12 Million) and the second-largest total amount of dollar value in transactions (approximately $21.67 Billion), all operating years included [@OpenPaymentsDataFacts]. The General Payments dataset is interesting for several reasons related to transparency and accountability in the US healthcare system. Given the large sum of transactions within this dataset and its presumed irrelevance to documented research projects and ownership, the transactions may point to potential conflicts of interest influencing treatment, prescription and quality of care for patients. It may also be used to track trends of transactions from a specific reporting entity to (a) specific covered recipient(s) over the years. 
+
+
+
+## Who made this dataset?
+The Open Payments dataset is maintained by the Centers for Medicare & Medicaid Services (CMS), which is a federal agency within the United States Department of Health and Human Services (HHS). However, the dataset is generated as a result of contributions across the United States, from various Reporting Entities (e.g., medical device and pharmaceutical companies) and healthcare providers (Covered Recipients). This is a collective effort from both parties.
+
+The financial transactions recorded are between two umbrella groups:
+
+* [Covered recipients](https://www.cms.gov/priorities/key-initiatives/open-payments/glossary-acronyms#coveredrecipient): This broadly includes physicians, non-physician practitioners (physician assistant, nurse practitioner, clinical nurse specialist, certified registered nurse anesthetist, anesthesiologist assistants, certified nurse-midwife) and teaching hospitals. Physicians and non-physician practitioners are defined as those who have legal authorization by the state to provide healthcare services. Teaching hospitals are defined as hospitals that receive some form of federal funding to train medical or healthcare professionals.
+
+* [Reporting entities](https://www.cms.gov/priorities/key-initiatives/open-payments/glossary-acronyms#reportingentities): This broadly includes group purchasing organizations (GPOs) and manufacturers. GPOs are defined as organizations operating within the US that act as intermediary entities for procuring drugs, medical devices and/or biological supplies, often on behalf of another entity. Manufacturers are defined as organizations operating within the US that produce, promote, sell and/or distribute drugs, medical devices and/or biological supplies.
+
+Source: [@CMSOPData]
+
+There is an extensive process for data collection, review, disputes, and resolution before publication which requires agreement by all parties involved. And there is an extensive process for data collection, review, disputes, and resolution before publication which requires agreement by all parties involved. 
+
+
+## Timeline of Open Payments Dataset
+
+Timeline for data collection and aggregation 
+There are 5 phases in the annual cycle of data collection and aggregation:
+
+* Reporting entities collect the data during current year: January 1 - December 31
+* Reporting entities submit the data collected from previous year: February 1 - March 31 
+  + Covered recipients review, dispute and correct data: April 1 - May 15
+  + Reporting entities review, dispute and correct data: April 1 - May 30
+* CMS publishes data: June 30
+* CMS presents annual report on Open Payments to Congress: Varies year-to-year [@WhatIsOPProgram].
+
+
+![](timeline.png)
+
+
+## Timeline for changes in data collection process
+
+**2013**: Originally enacted in 2013, the policies governing Open Payments continue to evolve. 
+Finalized requirements for applicable manufacturers to annually report certain payments. Provided definition of numerous terms and also highlighted how applicable manufacturers should report payments, including research payments and indirect payments through a third party. Also stated which payments are not included from reporting [@OPLawandPolicy]. 
+Details the process for applicable GPOs [group purchasing organizations] to submit their reports. It also has the processes for the review, dispute, and correction period for those that are able to (applicable manufacturers, GPOs, covered recipients, and physician owners or investors) [@OPLawandPolicy].   
+
+**2015**: This rule change established the relative value units for the Medicare Physician Fee Schedule and other Medicare Part B payment policies, which uses a system that assigns a value to a procedural code. This is the start of a yearly change to ensure that the payment systems are updated to reflect changes in the medical practices and the relative value of the services [@FedReg2021 ; @cmsSche].
+
+**2016**: The forms of payment categories were changed. From 2013-2015, there were four categories, but starting January 1, 2016, there will be six options: Cash or cash equivalent, In‐kind items and services, Stock, Stock option, Any other ownership interest, or Dividend, profit or other return on investment [@OPLawandPolicy ; @changeToData].  
+
+**2020**: This rule change focuses on changes to the physician fee schedule (PFS). It establishes payments under the PFS based on three categories of the relative value units (RVUs): work, practice expense, and malpractice expense. To ensure that the payment systems are up-to-date, in terms of medical practice and value of service, it establishes RVUs for 2020 for the PFS. A certain payment system in the form of bundled payments targeted accessibility in regards to treatment related to substance use disorders, in particular opioid use disorder [@pfsPay].  
+
+**2021**: The definition of a covered recipient was expanded to include Physician Assistants, Nurse Practitioners, Clinical Nurse Specialists, Certified Registered Nurse Anesthetists, Certified Nurse Midwife, and other providers. As efforts to combat substance abuse increase, namely with the SUPPORT Act, this expansion includes more roles that are related to substance abuse programs and the administration of opioids, so that those involved must also report financial ties to the Open Payments program. Furthermore, the three types of nature of payment were added: debt forgiveness, long term medical supply or device loan, acquisitions. A couple of previous categories (“compensation for serving as faculty OR as a speaker for a medical education program”) for education transactions were merged under a single definition [@cmsCov].
+
+
+
+
+# Closer look into the Open Payments Dataset
+
+## What do the rows mean? 
+When looking at the Open Payments dataset, each row represents a transaction of sorts, whether it is payments through cash or transfers of values. Each of these records includes information about the applicable manufacturer or applicable GPOs who made the payment, as well as the information about the recipient [@opPublicUse]. However, the definitions of certain variables in this dataset changed during time, as the health care system expands its efforts. For instance, in 2016, the forms of payment categories changed from four categories to six, which included: Cash or cash equivalent, In‐kind items and services, Stock, Stock option, Any other ownership interest, or Dividend, profit or other return on investment [@OPLawandPolicy ; @changeToData]. In addition, during 2021, the definition of a covered recipient was expanded to include Physician Assistants, Nurse Practitioners, Clinical Nurse Specialists, Certified Registered Nurse Anesthetists, Certified Nurse Midwife, and other providers [@CMSNaturesofPayment]. Three types of nature of payment were also added, which includes: debt forgiveness, long term medical supply or device loan, acquisitions  [@CMSNaturesofPayment]. A couple of previous categories (“compensation for serving as faculty OR as a speaker for a medical education program”) for education transactions were merged under a single definition. Other rule changes have been made since its enactment in 2013, with a few notable ones being: payment policies within the Medicare Physician Fee schedule, which uses a system that assigns a value to a procedural code in 2015 and the physician fee schedule being based on three categories of relative value units in 2020 [@OPLawandPolicy]. 
+
+
+
+## Dataset Structure
+The General Payments dataset consists of 91 columns and 70,000 rows/entries. Columns include the Covered Recipient Type, Teaching Hospital, the affiliated names, IDs, addresses, businesses, specialties of the Covered Recipients, Manufacturers or GPOs, the payment ID, name, address, date of payment, amount of payment, forms of payment, and nature of payment (in this case, all categories listed under General Payments). The dataset is clean, organized, and in wide-format. This makes it easy to use for users to filter by the Covered Recipient Type, Names of healthcare Providers and their information, and the Manufacturer’s details. There contains a lot of NA values within address columns, however, the variables we are most interested in are two categorical variables and one numeric value:
+
+**Categorical Variables** 
+
+* **Covered_Recipient_Type**: 
+  + Shows whether the recipient of the payment is a physician-covered recipient or non-physician practitioner or a teaching hospital.
+  + Possible terms: Covered Recipient Teaching Hospital, Covered Recipient Physician [@opPublicUse]
+* **Applicable_Manufacturer_or_Applicable_ GPO_Making_Payment_Name**
+  + The proper name of the applicable manufacturer or GPO making the payment.
+  + Possible terms: Optinose US, Inc., Lilly USA, LLC., Amarin Pharma Inc. [@opPublicUse]
+
+**Numerical Variables**
+
+* **Total_Amount_of_Payment_US Dollars**: 
+  + U.S. dollar amount of payment or other transfer of value to the recipient (manufacturer must convert to dollar currency if necessary) [@opPublicUse]
+  + There are annual adjusted thresholds that reporting entities must follow. For the program year 2023, small payments or transfer of value that is $12.69 and above must be reported. Amounts that are below this can be excluded from reporting under Open Payments. However, if the total amount of payments or transfer that is aggregated by a covered recipient exceeds $126.89, it must be reported. There are continual adjustments to combat inflation etc., and for the upcoming year 2024, these values are $13.07 and $130.66, respectively. [@CMSDataCollectionRE]
+
+
+
+
+## Data collection process
+For covered recipients:
+
+* Complete two-phase registration process.
+  + E-verification at [CMS Enterprise Portal (IDM)](https://portal.cms.gov/portal/) 
+  + Identity verification by Experian, credit-reporting company specializing in identity theft protection
+* Register with CMS Open Payments after logging into IDM.
+* Review and dispute inaccuracies or discrepancies in transactions by May 15.
+  + CMS does not mediate disputes. The covered recipient has to communicate with relevant reporting entities.
+  + Disputes resolved by May 15 are not recorded as disputes. Disputes not resolved by May 15 are recorded as disputes.
+
+Sources: [@psySun ; @OPCRReg]
+
+
+For reporting entities:
+
+* Complete registration process using IDM.
+  + Inactive profiles deactivated after 180 days
+* Register with CMS Open Payments after logging into IDM.
+  + Designate 4 user roles within the reporting entity’s organization.
+  + Multiple roles are possible for each user.
+  + Maximum 10 users per role, except for the Officer role which can have a maximum of 5 users.
+  + The 4 user roles are: 
+      + Officer: Manages profile
+      + Submitter: Submits data, receives notice of disputes from covered recipients
+      + Attester: Confirms accuracy of data related to reporting entity
+      + Compliance: Deals with compliance related communications for reporting entity
+* Review and dispute inaccuracies or discrepancies in transactions by May 30.
+  + CMS does not mediate disputes. The reporting entity has to communicate with relevant covered recipients.
+
+Source: [@OPREReg]
+
+
+
+## Types and natures of payments
+
+There are 3 types of payments included in the dataset [@CMSNaturesofPayment]:
+
+* Direct payments ー payment made directly by reporting entities to covered recipients
+* Indirect payments ー payment made indirectly by reporting entities to covered recipients via another party
+* Third party payments ー payment, with ties to reporting entities, made by the covered recipient to another party
+
+Several [natures of payments](https://www.cms.gov/priorities/key-initiatives/open-payments/natures), i.e. subcategories of General Payments, quality to be included in the dataset [@CMSNaturesofPayment]:
+
+* Consulting and speaking fees
+* Honoraria, gifts, and royalties
+* Grants, research charitable contributions
+* Entertainment, travel, lodging, food, beverages
+* Medical education programs
+* Space rental, facility fees
+* Debt forgiveness
+* Acquisitions
+* Faculty services
+* Medical supply or device loans
+
+From the [American Medical Association Sunshine Act](ama-assn.org/go/sunshine), there is a list of payments that are exempt from tracking in General Payments [@amaSunshineAct]. This includes:
+
+* Certified and accredited continuing medical education (CME) 
+* Buffet meals, snacks, drinks/coffee available to participants of large-scale conference or other
+* Product samples not intended to be sold
+* Educational materials for patient use 
+* CME is independent when manufacturers are not involved in payment
+* Medical device loans that do not exceed 90 days
+* Items or services under a contracted warranty 
+* Payments when the physician is a patient
+* Discounts (including rebates)
+* Investments (dividends, profit, within publicly traded security, mutual fund)
+
+
+
+# Stakeholders 
+
+## Centers for Medicare & Medicaid Services (CMS)
+
+The stakeholder that has a large and significant influence over the final configuration and scope of the Open Payments dataset is the [Centers for Medicare & Medicaid Services (CMS)](https://www.cms.gov/), within the United States Department of Health and Human Services (HHS). CMS is the primary federal agency that is responsible for administering the Open Payments Program. With the help of the Innovation Center at CMS, they identify, test, and implement ways in which we can reduce costs and improve care by each Medicare, Medicaid, or CHIP beneficiary. They oversee data collection, validation, and dissemination, and establish the rules and requirements for the program. The Open Payments Program is essential for financial transparency and understanding the payments or transfers of value that drug/medical device companies make to healthcare providers. In 2022, this amount amassed to $12.59 billion to healthcare providers. Data rituals are important for reporting precise and accurate information about the data [@OpenPaymentsDataFacts].  
+
+Since healthcare providers and organizations across the United States are responsible for collecting data to the CMS, it is important to have standardized practices for consistency and clarity in the data. There are standards in place when collecting Open Payments data, such as following the code of regulations, using the same tools, defining who are covered recipients and reporting entities, the nature of payments, and the annual reporting cycle. 
+
+In the code of regulations, Reporting Entities such as pharmaceutical companies, medical and device manufacturers, groups purchasing organizations drug (GPOs), and medical device manufacturers are required to consistently record data and submit payments or transfers of value to CMS throughout the year. This means that all payments and transfers of value made to healthcare providers must be reported. Healthcare providers that are Covered Recipients include Physicians, Certain Non-Physicians, Teaching Hospitals, Physician assistants, Nurse practitioners, Clinical Nurse Specialists, Certified Registered Nurse Anesthetists & Anesthesiologist assistants, and Certified Nurse-Midwives. The nature of payments has also been defined and standardized, as the following: consulting and speaking fees, honoraria, gifts, and royalties, grants, research charitable contributions, entertainment, travel, lodging, food, beverage, Medical education programs, space rental, and facility fees. These types of payments can be made as Direct Payments, which are paid directly to covered recipients, indirect Payments, which are paid indirectly to covered recipients through an intermediary, and finally, Third Party Payments that are designated to be paid to another party [@CMSNaturesofPayment]. 
+
+Regarding the standards for calculating total payments, there are instances in which it can be difficult to distribute or determine certain payments, across something such as a large group meal. From the Frequency Asked Questions section of the CMS Open Payments, it states “to determine if small payments or other transfers of value made to a physician, non-physician practitioner, or teaching hospital exceed the aggregate threshold and must be reported, applicable manufacturers and applicable GPOs must combine all payments made across the multiple nature of payment categories [@cmsFaq]. For example, if an applicable manufacturer or applicable GPO made payments to a physician for: (1) six lunches for $30 each, (2) three cab fares for $30 each, and (3) three sporting event tickets for $30 each, the total payment amount would be calculated to be $360 and all of these payments must be reported” [@cmsFaq]. Reporting is not required when an applicable manufacturer provides buffet meals or snacks in environments that are difficult to track recipients, however if select individuals are established, then the applicable manufacturer must be responsible for reporting. The CMS also states that a legal counsel for guidance can be consulted regarding circumstances if there is uncertainty for an entity.
+
+The standard reporting tool that is used is a portal called CMS Identity Management System (IDM) at portal.cms.gov. However, since this form of reporting and data collection is done online, the members of the CMS do not directly interact with the reporting entities. This is their reporting system that has online registration, forms, and allows for individual Covered Recipients to review and make disputes about the data. At the start of the annual cycle, the previous year’s data is used. This data collection period is standardized, with the system operating on a yearly cycle: (1) Data collection (February 1 - March 31), (2) Data submission, (3) Review and dispute (April 1 - May 15), (4) Publication (June 30). [@WhatIsOPProgram]. During this third phase, this allows individual Covered Recipients to make corrections, disputes, and resolutions on the CMS portal to make sure that the data is correct before it becomes publicly available on the CMS website by June 30th. By opening this time for disputes, those who have availability to the data can ensure the data is honest and is reported correctly. [@WhatIsOPProgram]
+
+These rituals and processes are established to maintain the integrity of the Open Payments dataset, and helps provide financial transparency between healthcare providers and manufacturers in the healthcare industry. Although these are the current definitions and processes, it's important to reflect that both regulations and data collection standards can change over time.
+
+
+
+## AMA
+
+The [American Medical Association (AMA)](https://www.ama-assn.org/) is an organization of U.S. physicians and stakeholders. Founded in 1847 in Philadelphia, its stated mission is “to promote the art and science of medicine and the betterment of public health” [@AMA]. Some of their work includes acting as a united voice for its members, tackling issues related to patient care, public health, as well as providing training. They are made up of three main divisions that lead and make decisions for the organization. The Board of Trustees is the executive body, the House of Delegates creates policies, and the councils offer their expertise. In 1957, they adopted a code of conduct, which currently outlines 9 Principles of Medical Ethics that they strictly uphold. These principles are overseen and enforced by their Council on Ethical & Judicial Affairs (CEJA). As advocates for its members, AMA represents and protects the interests of physicians. On a federal level, they support policies that align with their goals and values, on a state level they help shape regulations, and on a judicial level they champion their members in the legal system. They have been among the biggest detractors of the Open Payments program. When incomplete Open Payments data was released, they called for a delay in publication, shining light on the inaccuracy of the data, and complained of the short time allowed for physician review and the technical issues involved. In a statement, the AMA criticized the CMS, saying that all this could lead to a severe misrepresentation and misinterpretation of the relationship between doctors and the industry. The AMA also defended some of the information that was revealed by the Open Payments data, saying that many transactions were appropriate and had valid reasons. In 2018, they urged the CMS to exclude educational materials and continuing medical education (CME) programs from required reporting. Specifically, due to unclear understanding of the details of the required reporting of CMEs, there has been overreporting, leading to physicians being less likely to participate in them. This has been highly detrimental to CMEs who as a result, experience lower funding. The AMA pressed for more consistency through a common reporting system and clearer definitions of what needs to be reported in order to avoid situations where there is overreporting. To gather information on physician experience with the Open Payments program, they collect responses through an email that are in turn used for their advocacy efforts (e.g. how did registration go). [@AMA ; @signOnCMS]
+
+
+## PhRMA 
+
+Founded in 1958, the [Pharmaceutical Research and Manufacturers of America (PhRMA)](https://phrma.org/en) advocates for public policies and represents research-based pharmaceutical and biotechnology companies. PhRMA acts as the middlemen between pharmaceutical companies and the government, especially when it comes to drug advocacy [@aboutPhRMA]. Members of this organization include corporations and subsidiaries or divisions of a company that is working within the United States, with its primary focus being research, manufacturing, and marketing of pharmaceutical medicines. These members, such as Johnson & Johnson and Biogen, discover, develop, and market new medicinal products. Their main goal is to ensure that patients have proper access to products they need [@aboutPhRMA]. The organization offers scientific information that informs healthcare professionals about benefits of the products used, as well as support medical research and education [@interactionsHealthcare]. By following the ethical law of their voluntary Code, made with healthcare professionals, the organization claims to hold themselves accountable [@interactionsHealthcare]. This organization has made their presence known in the healthcare sector through lobbying against certain drug related issues, including drug prices limits and issues regarding transparency with data. For instance, in the 2018, they used Open Payments to initiate a lawsuit that tried to stop California’s drug transparency law, citing that it was unconstitutional because the transparency law would discourage negotiations between drug companies and purchasers [@CaliforniaCourt] . Throughout the years, they have continuously used the updated Open Payments data to support their lobbying efforts. However, PhRMA might face some repercussions if the organization were to mishandle the data, including, but is not limited to, the government, public, and member scrutiny. Although PhRMA may appear to support the sunshine act reporting, they were involved in various lobbying efforts to limit the reporting that the Open Payments requires, prior to its enactment. For instance, they lobbied against the Medicare Prescription Drug Price Negotiation Act of 2013 [@ConBill113], which enables Medicare to negotiate the prices that may be charged directly with drug companies and pharmaceutical manufacturers. They also lobbied against the Patient Protection & Affordable Care Act, which the Open Payments Program is a sector of [@ConBill111].  
+
+
+## Relevant Social Groups
+
+### CCO at Pharmaceutical companies (CCO at Johnson & Johnson)
+Within every organization or company, there is a compliance officer, whose job is to ensure that the organization complies with the laws, regulations, and industry standards in place [@qordataShane]. Specifically for Johnson & Johnson, a company who takes report data to the Open Payments dataset, there exists a team in which compliance officers are part of. This specific position is one of the parties responsible for sustainable business practices and navigating the applicable laws to ensure ethical and legal practices. Thus, their education and training prior focuses on law; the current CCO at Johnson & Johnson graduated with a law degree [@linkedIn]. Daily, they determine policies that should be implemented that will guide employees who are working and submitting the data with ethical standards [@JnJEthicsCompliance]. This position also helps with the transparency of the data to avoid any violations [@ContentLabs]. In the past, there have been a mix of genders who have taken this role within this company. The individuals who take on this role follow a main framework to support consistent ethical conduct and compliance: the [Code of Business Conduct (CBC)](https://www.jnj.com/code-of-business-conduct)[@ContentLabb]. This framework establishes the rules of ethical conduct that the company expects from its employees throughout its entirety, and is required to complete a training every two years. Thus, the social group of compliance officers that exists within pharmaceutical companies help those responsible reporting entities when providing data to the CMS and the Open Payments dataset.  
+
+### CFO at Medical Device companies (CFO at Medtronic)
+Medtronic is one of the medical device manufacturers that must report their data to the Open Payments program. Within this institution is the position of chief financial officer (CFO), who leads the finance division including the subdivisions treasury, controller, financial planning and analysis, internal audit, and more [@MedtronicKP]. This role is responsible for overseeing all the financial aspects, including transactions made to covered recipients. They work together with other roles including the regulatory officer in order to relay the necessary information to the Open Payments program. The current CFO has a bachelor's degree in business administration (finance) and mathematics, as well as a master’s in business administration specializing in accounting and finance. She has had prior experience working in the banking industry (mergers and acquisitions, investment banking, commercial banking, and CFO) before entering her current role at Medtronic. In 2020, Medtronic was ordered to pay $9.2 million for having been found to have violated the False Claims Act by bribing a neurosurgeon to use its products, as well as failure to accurately report it to the Open Payments program. [@MedtronicSettlement] ]Medtronic’s current Code of Conduct, established in 2020, outlines the ethical standards of their employees, including for the CFO: “No matter where we conduct our individual work, following the laws, regulations, and Company policies in the countries where we do business is not only required, but also critical to our success” (Medtronic, n.d., p. 2) [@MedtronicTheCompass]. 
+
+### Office of Inspector General of the U.S. Department of Health and Human Services 
+The Office of Inspector General (“OIG”) of the U.S. Department of Health and Human Services (HHS) conducts CMS Open Payments audits and instates revisions for the data as a whole. This affects the requirements that must be met for data collection and reporting by recipients and manufacturers (pharmaceutical and medical device companies). In 2018, The Office of Inspector General conducted an audit and issued the most recent report for the CMS Open Payments dataset to improve the accuracy, precision, and consistency [@OIGReview]. This is essential for ensuring that payment records contain all the relevant data, such as drug and device names, and manufacturers and GPOs report valid information for drugs. 
+Other changes that the OIG made in 2018 during the audit of the data were to expand the definition of Cover Recipients, instate the “nature of payment” categories – which helps distinguish payments between General Payments, Research Payments, and Ownership Payments, and Reporting Entities must report the name of the product and its national drug code (“NDC”) number [@NationalLawReview]. These changes applied to payments/data that were submitted on or after January 1, 2022 [@NationalLawReview]. For this process, the OIG downloaded the 2015 Open Payments datasets and reviewed policies and procedures. Although the OIG has 1,650 individuals, which includes “auditors, investigators, evaluators, staff with expertise in law, technology, cybersecurity, data analytics, statistics, medicine, economics, health policy, and management and administration,” the groups that contributed to the 2018 revisions include The Office of Audit Services (OAS), The Office of Evaluation and Inspections (OEI), The Office of Investigations (OI), and The Office of Counsel to the Inspector General (OCIG) (Office of Inspector General, 2018) [@OIGFactSheet ; @OIGReview ; @AboutOIG]. From this report, under the acknowledgements section, members include Tanaz Dutia (the team leader) [@OIGReview]. From the Office of Evaluation and Inspections, Nancy J. Molyneaux. Office of Evaluation and Inspections staff: Joe Chiarenzelli, Kevin Farber, Dave Graf, Christine Moritz, and Meghan Riggs [@OIGReview]. The report was ultimately prepared by Linda Ragone (Regional Inspector General for Evaluation and Inspections in the Philadelphia regional office), and Edward Burley (Deputy Regional Inspector General) [@OIGReview]. On a day-to-day basis, these groups of people help to improve the efficiency of programs within the HHS through auditing, evaluation, investigations, provide legal services, and other services. It is important to note that this refers to audits of the Open Payments dataset as a whole, and 2023 is the first year in which the OIG is performing industry audits. 
+
+For industry audits, civil monetary penalties (CMPs) up $1,000,000 (adjusted annually) can be imposed on reporting entities due to failure to report accurately, completely, and timely [@auditsPenalties]. In our limitations section, we discuss more about the CMPs described under the 45 CFR part 102 [@ecfr42].
+
+
+### United States Department of Justice
+The United States Department of Justice (DOJ) is an important key player in holding parties accountable when violations are identified by CMS through Open Payments. Specifically within the DOJ, the [Civil Division](https://www.justice.gov/civil) under the leadership of Assistant Attorney General (AAG) is responsible for settling civil and/or criminal cases related to federal programs (such as Open Payments) [@civilDivision ; @DoJChart]. The Civil Division is composed of US Attorneys who represent the federal agencies and several branches (such as Commercial Litigation Branch) that deal with specific categories of violations. The DOJ Civil Division handled the [first public settlement](https://www.justice.gov/usao-sd/pr/medtronic-pay-over-92-million-settle-allegations-improper-payments-south-dakota-0) due to charges of corruption (falsifying data and/or not reporting all charges) in the payments recorded on Open Payments on October 29, 2020 [@DoJMedtronic2020]. They have handled other cases of fraud and/or discrepancies in the Open Payments database since then as well [@DoJMedicrea2021]. There has been criticism towards the Civil Division on the basis that Open Payments had been operational since 2013, but it took them about 6 years to charge anyone publicly with violating federal laws related to it.
+
+
+# Dataset Discourse
+
+## CMS Open Payments: A Look Behind the Curtain
+
+“The 2016 data reveals that payments from drug and device companies to physicians and hospitals increased again. The amount for 2016 is a staggering $8.2 billion. Only $39 million — less than 5 percent — is in dispute. (Physicians and teaching hospitals have an opportunity to review and dispute the data reported by drug and device companies in the year the data is reported)” [@ALookBehindCurtains].
+
+The CMS Open Payments Dataset is portrayed to increase financial transparency between physicians, teaching hospitals, and applicable manufacturers of drugs and medical devices. Therefore, this means that there must be benchmarks for its credibility and reliability. As the number of payments increases, we would expect to see a higher proportion of reviews and disputes by drug and device companies and Covered Recipients, a point the author makes. The reaction from the author is a sort of disbelief, implying it feels unbelievable that many payments and their amounts within these transactions go unnoticed and unchecked. It’s shocking considering the CMS is supposed to be well-regulated and backed-up by the U.S. Department of Health and Human Services’ Office of Inspector General (OIG). With fewer disputes, this ultimately enables Compliance Officers to investigate financial transactions to ensure regulation of industry-provider relationships and suspect certain payments that do not comply.
+
+## We Need More Signal and Less Noise about Industry Payments to Doctors
+
+“In its current form, transparency of industry payments hasn’t helped patients distinguish between the true signal of their own doctors’ industry interactions — or lack of them — from the noise of all other doctors’ behaviors… Effective transparency, however, requires more than a public data dump.” [@Kanter2019]
+
+The goal of the Open Payments database by CMS is to increase transparency. However, some physicians have expressed dissatisfaction with how media and patient scrutiny seems to fall heavily on all physicians, regardless of whether they have accepted industry payments or not. They expressed that a limitation of Open Payments is that it does not do a good job of letting users know how to use the resources. It only makes it known that industry payments are happening. Media and journalists also focus on the extreme cases of problematic industry payments to physicians that taint the image of all physicians in the eyes of the patients. Thus, they argue, making information available is not the only thing needed for successfully serving the public, it also needs to be marketed properly. This would allow patients to trust their physicians more and be aware of physicians to take excessive industry payments.
+
+
+## Transparency Hasn’t Made a Big Dent in Payments to US Cardiologists
+ 
+“We were thinking there [would be] a larger decrease in the amount of payments going to cardiologists, because [some saw that as] the point of the Open Payments program,” he told TCTMD, but instead the decrease in total value of payments was “very small. What their study—which considered things like consulting and speaker fees, but not research funding—suggests is that “increased transparency alone probably isn’t enough” to affect physician behavior, said Kini” [@Cox2023].
+
+This quote shows a mixed sentiment of surprise and doubtfulness towards the results of the Open Payments dataset and the research done within the article, revealing the impact of the program. Cox quotes cardiologist Vinay Kini expressing the initial expectations of the dataset’s goal of transparency and accountability of the health care system. Initially, there was an expectation of a notable decline in payments. However, it appears the decrease was minimal, challenging the preliminary assumptions and expectations. This emphasizes the interplay between the dataset and its main goals, transparency, and accountability. Kini stressing that “increased transparency alone probably isn’t enough”, implies that more complex interplay of factors influence the data. The possibility that patients may be unaware that the Open Payments information is available for them to browse adds another layer, suggesting that the dataset’s effectiveness might be hindered by the lack of awareness. Thus, this quote shapes the sentiment that there should be a careful evaluation of the dataset’s overall impact. 
+
+
+
+
+# Limitations of the Open Payments Dataset 
+
+The Open Payments dataset is mostly self-reported, and although there is a chance to dispute and review the submitted data, the problem of accuracy still arises. This could be controversial, as the main purpose of the dataset is to promote transparency and accuracy in healthcare data given to the public. In fact, when the data was first publicized in 2013, a primary concern was that CMS failed to match about 40% of the data to personally identifiable information; thus, rendering that data useless in regard to improving transparency [@Endovascular2014]. In response, CMS promised to have that data made identifiable by 2015 when reporting entities and covered recipients submit corrected data and disputes. However, 2 years is a long time for CMS to sort out this issue, as patients would not have access to vital data about their healthcare providers in the meantime. Another controversy is that in the disclaimer, there is no need for companies to provide context when reporting their payments or transfers of value. The data is essentially open to individual interpretations. Today, there are few Americans that know that the CMS Open Payments exists, and this is possibly due to the neutral stance that the CMS takes in maintaining the dataset, and many companies that do not provide context [@Lindsay]. This can pose challenges to the significance of this dataset and its intended purpose of financial transparency within the U.S. healthcare system. Even today, there are concerns about inaccurate reporting of data about industry transactions [@CMSQuietData2023]. In addition, because of the constant changing of definitions in the healthcare industry, as well as what the CMS defines as certain aspects of the dataset, the consistency of the data could be compromised. The data also only goes as far back as the active years of the Open Payments. If someone wishes to look for data in previous years to compare it to, it would be difficult to do, as it would likely not be as accessible. Furthermore, Open Payments only dictates what must be reported, but they do not have a clear definition of what constitutes excessive payments and what crosses an ethical line [@bishopmccann].
+
+The CMS also notes some additional limitations that may result in some additional changes or updates not being immediately reflected. This includes data that is attested past the given deadline as well as updated and undisputed records, records of certain identifying information applicable to physicians, certain group purchasers, and principal investigators, records deleted prior to the correction period, closed records.
+
+
+Moreover, the punishment for falsifying data is listed as “Civil monetary penalties (CMPs) of up to $1,000,000 as adjusted annually may be imposed on reporting entities if they fail to report information in a timely, accurate, or complete manner. Any CMPs collected will be used to operate the Open Payments program” [by CMS](https://www.cms.gov/openpayments/program-participants/reporting-entities/audits-and-penalties) [@auditsPenalties]. This may not be as strong of a deterrent for reporting entities from falsely reporting data. A loss of $1,000,000 (maximum) may easily offset gains from paying covered recipients (e.g. increased recommendations to patients leading to higher sales of product). A sum of $1 Million may not be much to a reporting entity that has profits in billions or trillions of dollars [@Profitability]. Allowing reporting entities to put in estimated values can also allow for discrepancies in the analysis.
+
+Last but not the least, the world of medicine and money is constantly evolving. There may be new drugs, discoveries, technological advancements, treatment, inflation, and so on each year. However, the definition for CMS categories do not seem to evolve that often. There is a board of directors supposedly determining these changes, but bureaucratic red tapes may make changes slow to happen. Given that the value of money fluctuates, CMS has not specified how it plans on maintaining consistency in their reports. It may be difficult to make effective comparisons between their past data (e.g. 2018) and their current data (e.g. 2022). These are just a few aspects of CMS data collection rituals that may alter their observed outcomes. 
+
+
+# Open Payments Resources
+
+## User Interface
+
+The user-facing side of the CMS website for Open Payments has publicly accessible information in varied forms.
+
+* [Raw datasets](https://openpaymentsdata.cms.gov/datasets)
+  + These are entirety of the datasets (Research, General, Ownership/Investment) collected via Open Payments, publicly available for download for each operating year (2016-present)
+
+* [Archived datasets](https://www.cms.gov/priorities/key-initiatives/open-payments/data/archived-datasets)
+  + Archived data sets from 2013-2015 are available. Previous years are not available due to the Physician Payments Sunshine Act being passed and enacted in 2013.
+  + These were archived on the basis of out-dated definitions and information
+
+* Summaries
+  + [Payments summary by year](https://openpaymentsdata.cms.gov/summary)
+  + [Payments summary by state](https://openpaymentsdata.cms.gov/summary-by-state)
+  + [Payments summary by covered recipients or reporting entities](https://openpaymentsdata.cms.gov/search)
+  
+  
+# How to Use the Open Payments Resources
+
+There are several CMS educational webinars and presentations to understand the Open Payments Dataset. This video [overview Youtube video](https://www.youtube.com/watch?v=3zvuvh6iHFQ) goes over the components of each dataset, how they are compiled, the timeline for data collection process and how they may be used. There are specific resources for [Reporting Entities](https://www.cms.gov/files/document/open-payments-user-guide-reporting-entities.pdf) and [Covered Recipients](https://www.cms.gov/OpenPayments/Downloads/Open-Payments-User-Guide-for-Covered-Recipients.pdf), which provides an in-depth walkthrough of user registration, data collection, data submission guidelines, and reviewing and dispute process step-by-step. 
+
+
+
+# References
+

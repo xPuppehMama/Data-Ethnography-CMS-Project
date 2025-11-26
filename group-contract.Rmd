@@ -1,0 +1,211 @@
+---
+title: "SDS 237 Group Contract"
+author:
+ - Shariqa Shaila
+ - My My Tran
+ - Nicole Tresvalles
+ - Yu Xuan Chen
+date: "Last updated on `r Sys.Date()`"
+output: html_document
+---
+
+```{r eval=FALSE, include=FALSE}
+#Fill out this document by replacing all sections that say 'FILL ME' with your responses. Save the document, and then click in the 'knit' button in the navbar above to create a PDF of this document. 
+```
+
+Working in groups can be both incredibly rewarding and incredibly challenging. The most effective collaborations explicitly outline group roles, expectations, and procedures in advance to coordinate how the group will operate, to establish mechanisms of accountability, and to mitigate the risk of conflict. It is important that, throughout the semester, you address group concerns as they come up. This may involve assigning someone to check in with team members that are falling behind, establishing expectations for attending office hours and asking for help, calling team meetings to discuss issues, or reaching out to the instructor to resolves enduring and unresolved conflicts.		
+
+# CONTACT INFORMATION
+
+|Names|Emails|
+|-----|-----|
+
+| Shariqa Shaila | sshaila@smith.edu |
+| My My Tran | mtran01@smith.edu |
+| Nicole Tresvalles | ntresvalles@smith.edu |
+| Yu Xuan Chen | ychen48@smith.edu |
+
+# ROLES
+
+## Who will be responsible for scheduling meetings and hosting Zoom calls? 
+
+My My Tran, Shariqa Shaila
+
+## Who will be responsible for facilitating discussion during team meetings?
+
+All hands on deck! 
+
+## Who will be responsible for taking notes and recording decisions during meetings?
+
+Nicole Tresvalles
+
+## Who will be responsible for emailing the professor with questions?
+
+Yu Xuan Chen
+
+## Who will be responsible for requesting group assignment extensions?
+
+Note: we will try our best not to request group extensions
+Yu Xuan Chen
+
+## Who will be responsible for setting deadlines for drafts? 
+
+My My Tran, Shariqa Shaila
+
+## Who will be responsible for checking in with team members when drafts are late?
+
+Nicole Tresvalles
+
+## Who will be responsible for reviewing all materials before submission?
+
+All hands on deck!
+
+## Who will be responsible for submitting assignments?
+
+Nicole Tresvalles, Shariqa Shaila
+
+
+# COLLABORATIVE WORKSPACES
+
+## Where will the team keep meeting notes? 
+
+[Google Drive Folder](https://drive.google.com/drive/folders/1zq7wAlriA4Az49MTmtG-CTAPVzvDmVKj?usp=sharing)
+
+## Where will the team store drafts of assignments? 
+
+Our own branches, Google Drive Folder
+
+## Through what channels will the team communicate when not meeting?
+
+Slack, email
+
+## What is the expected response time for emails and messages? 
+
+5-6 hours before a deadline, 24 hours otherwise
+
+
+
+# MEETINGS
+
+## How often will the team meet? 
+
+Once a week, Wednesdays 6-7 PM
+
+## What days/times will the team meet?
+
+Wednesdays 6-7 PM (in person and/or zoom) 
+
+## How long will meetings be?
+
+1 hour
+
+## How will you make decisions during meetings (e.g. consensus, a vote)?
+
+Consensus 
+		
+## What strategies will you use to stay on task during meetings?
+
+* Be efficient as possible. 
+* Individually complete tasks ahead of time before the meeting, that way meetings serve as reviewing, debugging etc.
+
+## How should team members inform each other if they are going to be late to a meeting?
+
+Slack
+			
+## When is it ok for a team member to skip a meeting? How soon should they inform the group?
+
+Only okay for a team member to skip due to emergencies and notifies group members as early as possible
+
+## What will you do if a group member is chronically absent from or late to meetings?
+
+Check in with each other; reach out to Lindsay if absence progresses
+
+## What will you do if a group member is consistently not participating in meetings?
+
+Try to invite them into discussions and check-in on them. If that doesn’t work, reach out to Lindsay. 
+
+## What are your expectations for respectful engagement and communication during meetings and in collaborative workspaces? What will you do if a member of your team does not meet these expectations?
+
+Expectations for respectful communication:
+
+* Don’t interrupt each other
+* Be engaged in the conversation
+* Be respectful of everyone’s learning style
+* Ask questions if you need help or clarification
+* Assume good intentions
+
+Actions to take if a member does not meet expectations:
+
+* Check in with them
+* Talk to Lindsay if it doesn’t work
+
+
+
+# ASSIGNMENTS
+
+## How will you ensure that all team members fully understand assignment expectations? What will you do if your team is unsure how to complete an assignment?
+
+* Take sufficient notes
+* Ask questions in the Slack questions channel
+* Office hours with Lindsay
+* Short Zoom meetings to check-in
+
+## How will you ensure that all team members are contributing equitably to assignments?
+
+* Setting up expectations of the work beforehand
+* Number of commits on GitHub (kidding)
+
+## How soon in advance of deadlines do you expect all team members to share drafts of their work?
+
+* We will set internal deadlines beforehand
+* For hard deadlines, we expect members to share drafts at least 3 days in advance
+
+## What will be your process for reviewing each other’s work before submission?
+
+* Give feedback
+* Ask questions
+* Leave comments
+
+## What will you do if the quality of a team member’s work does not meet the group’s expectations? When is it permissible to revise another team member’s work?
+
+* Offer help
+* Work collaboratively for guidance
+
+## What are your expectations around punctuality regarding group deadlines? How should team members inform each other if they need an extension?
+
+* Expect punctuality about internal deadlines
+* Try to revise work at least 1 day before hard deadline
+
+## What will you do if a student is consistently late in submitting draft work?
+
+* Check in with each other
+* Talk to Lindsay if needed
+
+## What will you do if you discover that a team member’s work violates the Academic Code of Conduct?
+
+* Check in with each other
+* See how we can approach this - scrap the work, how we can change, move forward
+* If team member does not ‘follow through’ then we have to report it
+
+
+# SIGNATURES
+
+* I participated in drafting the standards, roles, and procedures outlined in this document.
+* I agree to abide by the terms and conditions outlined in this document.			
+* I understand that failing to abide by the terms and conditions outlined in this document may impact my grade.
+ 							
+Signature: Shariqa Shaila
+Date: `r format(Sys.time(), '%d %B, %Y')`
+
+Signature: My My Tran
+Date: `r format(Sys.time(), '%d %B, %Y')`
+
+Signature: Nicole Tresvalles
+Date `r format(Sys.time(), '%d %B, %Y')`
+
+Signature: Yu Xuan Chen
+Date: `r format(Sys.time(), '%d %B, %Y')`
+
+```{r eval=FALSE, include=FALSE}
+#In the Git tab in your Environment pane, stage and commit your changes, and then push them to your GitHub repo.  
+```

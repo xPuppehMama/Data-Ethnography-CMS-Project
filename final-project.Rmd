@@ -1,0 +1,19 @@
+---
+title: "Final Project - Name of your User Guide"
+author:
+ - Author One
+ - Author Two
+ - Author Three
+ - Author Four
+date: "Last updated on `r Sys.Date()`"
+output: html_document
+bibliography: final-project.bib
+csl: ./resources/chicago-author-date.csl
+---
+
+```{r}
+library(tidyverse)
+library(downloader)
+id <- "1KlJ49HicnXyDgAWPt1PyeOwz9l_T3_OW" 
+general_payments <- read_csv(sprintf("https://docs.google.com/uc?id=%s&export=download", id))
+```
